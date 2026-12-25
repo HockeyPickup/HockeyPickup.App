@@ -3,7 +3,6 @@ import { RatingsToggle } from '@/components/RatingsToggle';
 import { useZoom } from '@/hooks/useZoom';
 import { getPendingPayments } from '@/lib/payments';
 import { AppShell, Avatar, Burger, Group, Menu, Paper, Text } from '@mantine/core';
-import { useDisclosure } from '@mantine/hooks';
 import { FC, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authService, useAuth } from '../lib/auth';
@@ -12,7 +11,7 @@ import { ShareButton } from './ShareButton';
 import { useTitle } from './TitleContext';
 
 export const MainLayout: FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [opened, { set: setOpened, close }] = useDisclosure();
+  const [opened, setOpened] = useState(false);
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
   const [avatarSrc, setAvatarSrc] = useState('');
@@ -44,12 +43,10 @@ export const MainLayout: FC<{ children: React.ReactNode }> = ({ children }) => {
     try {
       await authService.logout();
       setUser(null);
-      close();
       navigate('/login');
     } catch (error) {
       console.error('Logout error:', error);
       setUser(null);
-      close();
       navigate('/login');
     }
   };
@@ -127,7 +124,6 @@ export const MainLayout: FC<{ children: React.ReactNode }> = ({ children }) => {
                 width={200}
                 opened={opened}
                 onChange={setOpened}
-                onClose={close}
               >
                 <Menu.Target>
                   <Burger opened={opened} className={styles.noZoom} />
