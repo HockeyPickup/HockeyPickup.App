@@ -30,4 +30,7 @@ export const theme = createTheme({
     ],
   },
   defaultRadius: 'md',
+  // Mantine 9.9 moved Button, ActionIcon, UnstyledButton, Burger, Anchor, etc. from a hard-coded
+  // `cursor: pointer` to `var(--mantine-cursor-type)`, which follows this setting (default 'default').
+  cursorType: 'pointer',
 });
