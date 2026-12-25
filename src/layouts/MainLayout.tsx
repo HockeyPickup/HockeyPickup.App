@@ -12,7 +12,7 @@ import { ShareButton } from './ShareButton';
 import { useTitle } from './TitleContext';
 
 export const MainLayout: FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [opened, { toggle, close }] = useDisclosure();
+  const [opened, { set: setOpened, close }] = useDisclosure();
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
   const [avatarSrc, setAvatarSrc] = useState('');
@@ -126,11 +126,11 @@ export const MainLayout: FC<{ children: React.ReactNode }> = ({ children }) => {
                 shadow='md'
                 width={200}
                 opened={opened}
-                onChange={toggle}
+                onChange={setOpened}
                 onClose={close}
               >
                 <Menu.Target>
-                  <Burger opened={opened} onClick={toggle} className={styles.noZoom} />
+                  <Burger opened={opened} className={styles.noZoom} />
                 </Menu.Target>
                 <Menu.Dropdown>
                   <MenuItems />
