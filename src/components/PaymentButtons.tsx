@@ -75,7 +75,7 @@ const getPaymentMethodInfo = (
 
 export const PaymentButtons = ({
   user,
-  defaultAmount = 27,
+  defaultAmount = 28,
   defaultDescription = 'Pickup Hockey Profile Payment',
   onPaymentMethodClick,
 }: PaymentButtonsProps): JSX.Element => {

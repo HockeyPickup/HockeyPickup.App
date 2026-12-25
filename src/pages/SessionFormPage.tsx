@@ -104,7 +104,7 @@ export const SessionFormPage = (): JSX.Element => {
       Note: '',
       RegularSetId: '0',
       BuyDayMinimum: 6,
-      Cost: 27,
+      Cost: 28,
       LotteryEnabled: true,
       LotteryEntryWindowMinutes: 30,
     },
@@ -132,7 +132,7 @@ export const SessionFormPage = (): JSX.Element => {
         Note: session.Note ?? '',
         RegularSetId: session.RegularSetId?.toString() ?? '0', // Convert to string
         BuyDayMinimum: session.BuyDayMinimum ?? 6,
-        Cost: session.Cost ?? 27,
+        Cost: session.Cost ?? 28,
         LotteryEnabled: session.LotteryEnabled ?? true,
         LotteryEntryWindowMinutes: session.LotteryEntryWindowMinutes ?? 30,
       };
