@@ -1,5 +1,5 @@
 import { VenueLink } from '@/components/VenueLink';
-import { Session } from '@/HockeyPickup.Api';
+import { SessionBasicResponse } from '@/HockeyPickup.Api';
 import { Button, Card, Group, Stack, Text } from '@mantine/core';
 import { IconCalendar, IconClock } from '@tabler/icons-react';
 import moment from 'moment';
@@ -7,7 +7,7 @@ import { JSX } from 'react';
 import { Link } from 'react-router-dom';
 
 interface SessionCardProps {
-  session: Session;
+  session: SessionBasicResponse;
   image: string;
 }
 

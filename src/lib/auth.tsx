@@ -1,10 +1,9 @@
 import { createContext, FC, JSX, ReactNode, useContext, useEffect, useState } from 'react';
 import {
   AdminUserUpdateRequest,
-  ApiDataResponse1,
-  ApiDataResponseOfAspNetUser,
   ApiDataResponseOfLoginResponse,
   ApiDataResponseOfPhotoResponse,
+  ApiDataResponseOfRegisterResponse,
   ApiResponse,
   ChangePasswordRequest,
   ConfirmEmailRequest,
@@ -60,12 +59,12 @@ const authService = {
     localStorage.removeItem(TOKEN_KEY);
   },
 
-  async register(data: RegisterRequest): Promise<ApiDataResponseOfAspNetUser> {
-    const response = await api.post<ApiDataResponseOfAspNetUser>('/Auth/register', data);
+  async register(data: RegisterRequest): Promise<ApiDataResponseOfRegisterResponse> {
+    const response = await api.post<ApiDataResponseOfRegisterResponse>('/Auth/register', data);
     return response.data;
   },
 
-  async forgotPassword(email: string): Promise<ApiDataResponse1> {
+  async forgotPassword(email: string): Promise<ApiResponse> {
     const data: ForgotPasswordRequest = { Email: email, FrontendUrl: window.location.origin };
     const response = await api.post('/Auth/forgot-password', data);
     return response.data;
