@@ -35,7 +35,9 @@ export const GoalieLoungePage = (): JSX.Element => {
 
   const { dated, upcoming, goalies } = useMemo(() => {
     const now = nowPacific();
-    const withDates = (sessionsData?.Sessions ?? []).filter((session) => Boolean(session.SessionDate));
+    const withDates = (sessionsData?.Sessions ?? []).filter((session) =>
+      Boolean(session.SessionDate),
+    );
     const sessions = withDates.filter((session) => !isCancelled(session));
     const bySoonest = (a: SessionBasicResponse, b: SessionBasicResponse): number =>
       sessionMoment(a.SessionDate).valueOf() - sessionMoment(b.SessionDate).valueOf();
@@ -57,7 +59,8 @@ export const GoalieLoungePage = (): JSX.Element => {
       }))
       .filter(
         ({ user, upcoming: starts }) =>
-          user.Active && (user.PositionPreference === PositionPreference.Goalie || starts.length > 0),
+          user.Active &&
+          (user.PositionPreference === PositionPreference.Goalie || starts.length > 0),
       )
       .sort(
         (a, b) =>

@@ -275,31 +275,31 @@ const PlayerCell = ({
                 </Radio.Group>
                 {checkedPosition !== PositionPreference.Goalie && (
                   <>
-                <Divider my='xs' />
-                <Text size='sm' fw={500}>
-                  Team
-                </Text>
-                <Radio.Group
-                  value={checkedTeam.toString()}
-                  onChange={(value) => {
-                    const newTeam = value as TeamAssignment;
-                    setCheckedTeam(newTeam);
-                    handleTeamChange(newTeam);
-                  }}
-                >
-                  <Stack>
-                    <Radio
-                      value={TeamAssignment.Light}
-                      label='Rockets (Light)'
-                      disabled={isSaving}
-                    />
-                    <Radio
-                      value={TeamAssignment.Dark}
-                      label='Beauties (Dark)'
-                      disabled={isSaving}
-                    />
-                  </Stack>
-                </Radio.Group>
+                    <Divider my='xs' />
+                    <Text size='sm' fw={500}>
+                      Team
+                    </Text>
+                    <Radio.Group
+                      value={checkedTeam.toString()}
+                      onChange={(value) => {
+                        const newTeam = value as TeamAssignment;
+                        setCheckedTeam(newTeam);
+                        handleTeamChange(newTeam);
+                      }}
+                    >
+                      <Stack>
+                        <Radio
+                          value={TeamAssignment.Light}
+                          label='Rockets (Light)'
+                          disabled={isSaving}
+                        />
+                        <Radio
+                          value={TeamAssignment.Dark}
+                          label='Beauties (Dark)'
+                          disabled={isSaving}
+                        />
+                      </Stack>
+                    </Radio.Group>
                   </>
                 )}
                 <Divider my='xs' />
@@ -583,7 +583,13 @@ export const SessionRoster = ({ session, onSessionUpdate }: SessionRosterProps):
             loaderProps={{ children: <LoadingSpinner medium /> }}
           />
           <Grid>
-            <Grid.Col span={6} style={{ borderRight: '2px solid var(--mantine-color-dark-4)', paddingRight: 'var(--mantine-spacing-md)' }}>
+            <Grid.Col
+              span={6}
+              style={{
+                borderRight: '2px solid var(--mantine-color-dark-4)',
+                paddingRight: 'var(--mantine-spacing-md)',
+              }}
+            >
               <Stack align='center' gap='xs'>
                 <Image
                   src='/static/Rockets_Logo.jpg'

@@ -541,22 +541,20 @@ const PaymentsSection = (): JSX.Element => {
                 </Table.Tr>
               </Table.Thead>
               <Table.Tbody>
-                {unpaidBuyerTransactions
-                  .sort(bySessionDateDesc)
-                  .map((transaction) => (
-                    <Table.Tr
-                      key={transaction.BuySellId}
-                      onClick={() => navigate(`/session/${transaction.SessionId}`)}
-                      style={{ cursor: 'pointer' }}
-                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#6E3CBC')}
-                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
-                    >
-                      <Table.Td>{transaction.SessionId}</Table.Td>
-                      <Table.Td>
-                        {moment.utc(transaction.SessionDate).format('dddd, MM/DD/yyyy, HH:mm')}
-                      </Table.Td>
-                    </Table.Tr>
-                  ))}
+                {unpaidBuyerTransactions.sort(bySessionDateDesc).map((transaction) => (
+                  <Table.Tr
+                    key={transaction.BuySellId}
+                    onClick={() => navigate(`/session/${transaction.SessionId}`)}
+                    style={{ cursor: 'pointer' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#6E3CBC')}
+                    onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
+                  >
+                    <Table.Td>{transaction.SessionId}</Table.Td>
+                    <Table.Td>
+                      {moment.utc(transaction.SessionDate).format('dddd, MM/DD/yyyy, HH:mm')}
+                    </Table.Td>
+                  </Table.Tr>
+                ))}
               </Table.Tbody>
             </Table>
           ) : (
@@ -582,22 +580,20 @@ const PaymentsSection = (): JSX.Element => {
                 </Table.Tr>
               </Table.Thead>
               <Table.Tbody>
-                {unconfirmedSellerTransactions
-                  .sort(bySessionDateDesc)
-                  .map((transaction) => (
-                    <Table.Tr
-                      key={transaction.BuySellId}
-                      onClick={() => navigate(`/session/${transaction.SessionId}`)}
-                      style={{ cursor: 'pointer' }}
-                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#6E3CBC')}
-                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
-                    >
-                      <Table.Td>{transaction.SessionId}</Table.Td>
-                      <Table.Td>
-                        {moment.utc(transaction.SessionDate).format('dddd, MM/DD/yyyy, HH:mm')}
-                      </Table.Td>
-                    </Table.Tr>
-                  ))}
+                {unconfirmedSellerTransactions.sort(bySessionDateDesc).map((transaction) => (
+                  <Table.Tr
+                    key={transaction.BuySellId}
+                    onClick={() => navigate(`/session/${transaction.SessionId}`)}
+                    style={{ cursor: 'pointer' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#6E3CBC')}
+                    onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
+                  >
+                    <Table.Td>{transaction.SessionId}</Table.Td>
+                    <Table.Td>
+                      {moment.utc(transaction.SessionDate).format('dddd, MM/DD/yyyy, HH:mm')}
+                    </Table.Td>
+                  </Table.Tr>
+                ))}
               </Table.Tbody>
             </Table>
           ) : (

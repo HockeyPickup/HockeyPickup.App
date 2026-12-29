@@ -3,17 +3,27 @@ import type { Analysis, GoalieAssignment, LegacyGoalie } from './model';
 /** SQL Server caps a VALUES list at 1000 rows. */
 const CHUNK = 500;
 
-const str = (value: string | null): string => (value === null ? 'NULL' : `N'${value.replace(/'/g, "''")}'`);
+const str = (value: string | null): string =>
+  value === null ? 'NULL' : `N'${value.replace(/'/g, "''")}'`;
 
 const chunked = <T>(items: T[]): T[][] => {
   const chunks: T[][] = [];
-  for (let index = 0; index < items.length; index += CHUNK) chunks.push(items.slice(index, index + CHUNK));
+  for (let index = 0; index < items.length; index += CHUNK)
+    chunks.push(items.slice(index, index + CHUNK));
   return chunks;
 };
 
-const insertValues = <T>(table: string, columns: string, items: T[], row: (_item: T) => string): string =>
+const insertValues = <T>(
+  table: string,
+  columns: string,
+  items: T[],
+  row: (_item: T) => string,
+): string =>
   chunked(items)
-    .map((chunk) => `INSERT INTO ${table} (${columns}) VALUES\n${chunk.map((item) => `    (${row(item)})`).join(',\n')};`)
+    .map(
+      (chunk) =>
+        `INSERT INTO ${table} (${columns}) VALUES\n${chunk.map((item) => `    (${row(item)})`).join(',\n')};`,
+    )
     .join('\n');
 
 const header = (title: string, notes: string[]): string =>
@@ -48,7 +58,12 @@ export const createLegacyGoaliesSql = (analysis: Analysis): string => {
     '',
     'DECLARE @Legacy TABLE (FirstName nvarchar(256) NOT NULL, LastName nvarchar(256) NOT NULL, Email nvarchar(256) NOT NULL PRIMARY KEY);',
     legacy.length > 0
-      ? insertValues('@Legacy', 'FirstName, LastName, Email', legacy, (g) => `${str(g.FirstName)}, ${str(g.LastName)}, ${str(g.Email)}`)
+      ? insertValues(
+          '@Legacy',
+          'FirstName, LastName, Email',
+          legacy,
+          (g) => `${str(g.FirstName)}, ${str(g.LastName)}, ${str(g.Email)}`,
+        )
       : '-- No legacy goalies to create.',
     '',
     'INSERT INTO AspNetUsers (Id, Email, EmailConfirmed, PhoneNumberConfirmed, TwoFactorEnabled, LockoutEnabled, AccessFailedCount,',
@@ -89,8 +104,12 @@ export const insertGoalieRostersSql = (analysis: Analysis): string => {
     'DECLARE @Inserted TABLE (SessionId int NOT NULL, UserId nvarchar(128) NOT NULL);',
     'DECLARE @Converted TABLE (SessionId int NOT NULL, UserId nvarchar(128) NOT NULL);',
     '',
-    assignments.length > 0 ? insertValues('@Goalies', columns, assignments, assignmentRow) : '-- No goalie rows to insert.',
-    conversions.length > 0 ? insertValues('@Convert', columns, conversions, assignmentRow) : '-- No skater rows to convert.',
+    assignments.length > 0
+      ? insertValues('@Goalies', columns, assignments, assignmentRow)
+      : '-- No goalie rows to insert.',
+    conversions.length > 0
+      ? insertValues('@Convert', columns, conversions, assignmentRow)
+      : '-- No skater rows to convert.',
     '',
     '-- Resolve legacy stubs by their deterministic email',
     'UPDATE g SET UserId = u.Id FROM @Goalies g JOIN AspNetUsers u ON u.NormalizedEmail = UPPER(g.LegacyEmail) WHERE g.UserId IS NULL;',

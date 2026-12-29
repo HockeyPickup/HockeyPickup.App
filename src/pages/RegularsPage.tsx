@@ -932,7 +932,13 @@ export const RegularsPage = (): JSX.Element => {
                     loaderProps={{ children: <LoadingSpinner medium /> }}
                   />
                   <Grid>
-                    <Grid.Col span={6} style={{ borderRight: '2px solid var(--mantine-color-dark-4)', paddingRight: 'var(--mantine-spacing-md)' }}>
+                    <Grid.Col
+                      span={6}
+                      style={{
+                        borderRight: '2px solid var(--mantine-color-dark-4)',
+                        paddingRight: 'var(--mantine-spacing-md)',
+                      }}
+                    >
                       <TeamSection team={TeamAssignment.Light} />
                     </Grid.Col>
                     <Grid.Col span={6} style={{ paddingLeft: 'var(--mantine-spacing-md)' }}>

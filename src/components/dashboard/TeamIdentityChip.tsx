@@ -13,7 +13,10 @@ interface TeamIdentityChipProps {
  * Team as identity, not as a data field. The light team reads light and the dark team reads dark,
  * so which bench you're on is legible before the words are.
  */
-export const TeamIdentityChip = ({ team, variant = 'full' }: TeamIdentityChipProps): JSX.Element => {
+export const TeamIdentityChip = ({
+  team,
+  variant = 'full',
+}: TeamIdentityChipProps): JSX.Element => {
   const identity = getTeamIdentity(team);
   const compact = variant === 'compact';
 

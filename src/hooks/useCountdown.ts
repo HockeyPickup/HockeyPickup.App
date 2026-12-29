@@ -10,7 +10,9 @@ const TICK_MS = 30_000;
  * spotlight card ~60x for nothing, and a per-minute one can leave the last minute visibly stale.
  */
 export const useCountdown = (target: string | null | undefined): string => {
-  const [label, setLabel] = useState<string>(() => formatCountdown(sessionMoment(target), nowPacific()));
+  const [label, setLabel] = useState<string>(() =>
+    formatCountdown(sessionMoment(target), nowPacific()),
+  );
 
   useEffect(() => {
     const update = (): void => setLabel(formatCountdown(sessionMoment(target), nowPacific()));

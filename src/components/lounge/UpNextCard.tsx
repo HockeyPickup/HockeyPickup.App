@@ -111,14 +111,30 @@ export const UpNextCard = ({ upcoming, viewerId }: UpNextCardProps): JSX.Element
       }}
     >
       {/* Inner padding: the global Paper rule pins every Card's own padding to 4px. */}
-      <Group justify='space-between' align='center' gap='lg' wrap='wrap' p={{ base: 'sm', sm: 'lg' }}>
+      <Group
+        justify='space-between'
+        align='center'
+        gap='lg'
+        wrap='wrap'
+        p={{ base: 'sm', sm: 'lg' }}
+      >
         <Stack gap='md' style={{ flex: 1, minWidth: 260 }}>
           <Group gap='sm' wrap='wrap'>
-            <Text size='xs' fw={700} c='purple.3' style={{ letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+            <Text
+              size='xs'
+              fw={700}
+              c='purple.3'
+              style={{ letterSpacing: '0.2em', textTransform: 'uppercase' }}
+            >
               Up next
             </Text>
             {next && (
-              <Badge color='purple' variant='light' radius='sm' leftSection={<IconHourglassHigh size={12} />}>
+              <Badge
+                color='purple'
+                variant='light'
+                radius='sm'
+                leftSection={<IconHourglassHigh size={12} />}
+              >
                 Puck drops in {countdown}
               </Badge>
             )}
@@ -138,7 +154,10 @@ export const UpNextCard = ({ upcoming, viewerId }: UpNextCardProps): JSX.Element
               {viewerNext && viewerNext.SessionId !== next.SessionId && (
                 <Text size='sm' c='teal.3'>
                   Your next start:{' '}
-                  <Link to={`/session/${viewerNext.SessionId}`} style={{ color: 'inherit', fontWeight: 600 }}>
+                  <Link
+                    to={`/session/${viewerNext.SessionId}`}
+                    style={{ color: 'inherit', fontWeight: 600 }}
+                  >
                     {sessionMoment(viewerNext.SessionDate).format('ddd, MMM D · h:mmA')}
                   </Link>
                 </Text>

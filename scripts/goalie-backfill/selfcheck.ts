@@ -14,7 +14,13 @@ import { createLegacyGoaliesSql, insertGoalieRostersSql, stripGoalieNotesSql } f
 
 const EMPTY: Overrides = { link: {}, create: {}, ignore: [], conflicts: {} };
 
-const user = (Id: string, FirstName: string, LastName: string, PositionPreference = 0, Active = true): DbUser => ({
+const user = (
+  Id: string,
+  FirstName: string,
+  LastName: string,
+  PositionPreference = 0,
+  Active = true,
+): DbUser => ({
   Id,
   FirstName,
   LastName,
@@ -74,11 +80,17 @@ assert.equal(tier('Ryan ?'), 'INVALID/IGNORE/');
 assert.equal(tier('Bill Hart', { ...EMPTY, link: { 'bill hart': 'bill' } }), 'OVERRIDE/LINK/bill');
 assert.equal(tier('Mike Smith', { ...EMPTY, ignore: ['mike smith'] }), 'OVERRIDE/IGNORE/');
 assert.equal(
-  tier('Mike Smith', { ...EMPTY, create: { 'mike smith': { FirstName: 'Mike', LastName: "O'Smith" } } }),
+  tier('Mike Smith', {
+    ...EMPTY,
+    create: { 'mike smith': { FirstName: 'Mike', LastName: "O'Smith" } },
+  }),
   'OVERRIDE/CREATE/legacy.goalie.mike.osmith@hockeypickup.invalid',
 );
 assert.throws(() => tier('Ryan Novak', { ...EMPTY, link: { 'ryan novak': 'nobody' } }));
-assert.equal(legacyGoalie('Jean-Luc', 'Picard Jr.').Email, 'legacy.goalie.jean-luc.picard-jr@hockeypickup.invalid');
+assert.equal(
+  legacyGoalie('Jean-Luc', 'Picard Jr.').Email,
+  'legacy.goalie.jean-luc.picard-jr@hockeypickup.invalid',
+);
 
 // --- Session analysis ------------------------------------------------------------------------
 const data: BackfillData = {
@@ -104,14 +116,23 @@ const byId = (id: number): (typeof first.sessions)[number] => {
   assert.ok(row, `session ${id}`);
   return row;
 };
-assert.deepEqual(first.sessions.map((row) => row.session.SessionId), [1, 2, 3, 4, 5]);
-assert.deepEqual(byId(1).assignments.map((a) => a.userId), ['ryan']);
+assert.deepEqual(
+  first.sessions.map((row) => row.session.SessionId),
+  [1, 2, 3, 4, 5],
+);
+assert.deepEqual(
+  byId(1).assignments.map((a) => a.userId),
+  ['ryan'],
+);
 assert.equal(byId(1).conflicts[0]?.kind, 'ON_ROSTER_AS_SKATER');
 assert.equal(byId(1).conflicts[0]?.resolution, 'skip');
 assert.equal(byId(2).conflicts[0]?.kind, 'DUPLICATE_GOALIE');
 assert.equal(byId(2).assignments.length, 1);
 assert.equal(byId(3).conflicts.find((c) => c.kind === 'OVER_3')?.resolved, false);
-assert.equal(byId(3).assignments.find((a) => a.userId === null)?.legacyEmail, 'legacy.goalie.joe.schmo@hockeypickup.invalid');
+assert.equal(
+  byId(3).assignments.find((a) => a.userId === null)?.legacyEmail,
+  'legacy.goalie.joe.schmo@hockeypickup.invalid',
+);
 assert.equal(byId(4).conflicts[0]?.kind, 'UNLABELED');
 assert.equal(byId(4).proposedNote, 'Goalies:');
 assert.equal(byId(5).hasReview, true);
@@ -124,9 +145,18 @@ const resolved = analyze(data, {
   conflicts: { '1:kenneth': 'convert', '3': 'accept', '4': 'accept' },
 });
 const session1 = resolved.sessions.find((row) => row.session.SessionId === 1);
-assert.deepEqual(session1?.conversions.map((c) => c.userId), ['kenneth']);
-assert.equal(resolved.sessions.some((row) => row.hasReview), false);
-assert.equal(resolved.sessions.flatMap((row) => row.conflicts).every((c) => c.resolved), true);
+assert.deepEqual(
+  session1?.conversions.map((c) => c.userId),
+  ['kenneth'],
+);
+assert.equal(
+  resolved.sessions.some((row) => row.hasReview),
+  false,
+);
+assert.equal(
+  resolved.sessions.flatMap((row) => row.conflicts).every((c) => c.resolved),
+  true,
+);
 
 // Reports and SQL render, and the SQL contains no hard-coded stub GUIDs
 const summary = summaryText(data, resolved);
@@ -137,11 +167,17 @@ const created = createLegacyGoaliesSql(resolved);
 assert.match(created, /N'legacy\.goalie\.joe\.schmo@hockeypickup\.invalid'/);
 assert.match(created, /WHERE NOT EXISTS/);
 const inserted = insertGoalieRostersSql(resolved);
-assert.match(inserted, /\(3, NULL, N'legacy\.goalie\.joe\.schmo@hockeypickup\.invalid', N'Joe Schmo'\)/);
+assert.match(
+  inserted,
+  /\(3, NULL, N'legacy\.goalie\.joe\.schmo@hockeypickup\.invalid', N'Joe Schmo'\)/,
+);
 assert.match(inserted, /\(1, N'kenneth', NULL, N'Kenneth Ornstein'\)/);
 const stripped = stripGoalieNotesSql(resolved);
 assert.match(stripped, /\(1, N'8\/10\. Goalies: Ryan Novak, Ken Ornstein', N'8\/10\.'\)/);
-assert.match(stripped, /\(3, N'Goalies: Ryan Novak, Ken Ornstein, Joe Schmo, Darin St\. Ivany', N''\)/);
+assert.match(
+  stripped,
+  /\(3, N'Goalies: Ryan Novak, Ken Ornstein, Joe Schmo, Darin St\. Ivany', N''\)/,
+);
 assert.doesNotMatch(stripped, /\(4, /);
 for (const script of [created, inserted, stripped]) {
   assert.match(script, /BEGIN TRAN;/);

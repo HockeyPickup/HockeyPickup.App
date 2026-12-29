@@ -88,9 +88,30 @@ export const LoungeScene = (): JSX.Element => (
         stroke='#9aa7b4'
         strokeWidth='1.2'
       />
-      <line x1={CENTER_X} y1={RINK.y} x2={CENTER_X} y2={RINK.y + RINK.height} stroke='#e03131' strokeWidth='2' />
-      <line x1={CENTER_X - 20} y1={RINK.y} x2={CENTER_X - 20} y2={RINK.y + RINK.height} stroke='#1c7ed6' strokeWidth='2' />
-      <line x1={CENTER_X + 20} y1={RINK.y} x2={CENTER_X + 20} y2={RINK.y + RINK.height} stroke='#1c7ed6' strokeWidth='2' />
+      <line
+        x1={CENTER_X}
+        y1={RINK.y}
+        x2={CENTER_X}
+        y2={RINK.y + RINK.height}
+        stroke='#e03131'
+        strokeWidth='2'
+      />
+      <line
+        x1={CENTER_X - 20}
+        y1={RINK.y}
+        x2={CENTER_X - 20}
+        y2={RINK.y + RINK.height}
+        stroke='#1c7ed6'
+        strokeWidth='2'
+      />
+      <line
+        x1={CENTER_X + 20}
+        y1={RINK.y}
+        x2={CENTER_X + 20}
+        y2={RINK.y + RINK.height}
+        stroke='#1c7ed6'
+        strokeWidth='2'
+      />
       <circle cx={CENTER_X} cy={CENTER_Y} r='9' fill='none' stroke='#1c7ed6' strokeWidth='1' />
       <line x1='158' y1='29' x2='158' y2='87' stroke='#e03131' strokeWidth='0.8' />
       <line x1='270' y1='29' x2='270' y2='87' stroke='#e03131' strokeWidth='0.8' />
@@ -113,15 +134,42 @@ export const LoungeScene = (): JSX.Element => (
       <text x='150' y='27' fontSize='7' fontWeight='700' fill='#fff' fontFamily='Inter, sans-serif'>
         LA 3 · SJ 2
       </text>
-      <text x='197' y='27' fontSize='6' fontWeight='700' fill='#fcc419' fontFamily='Inter, sans-serif'>
+      <text
+        x='197'
+        y='27'
+        fontSize='6'
+        fontWeight='700'
+        fill='#fcc419'
+        fontFamily='Inter, sans-serif'
+      >
         3RD
       </text>
-      <path d={`M${SCREEN.x} ${SCREEN.y} L${SCREEN.x + 60} ${SCREEN.y} L${SCREEN.x} ${SCREEN.y + 50} Z`} fill='#fff' opacity='0.07' />
+      <path
+        d={`M${SCREEN.x} ${SCREEN.y} L${SCREEN.x + 60} ${SCREEN.y} L${SCREEN.x} ${SCREEN.y + 50} Z`}
+        fill='#fff'
+        opacity='0.07'
+      />
     </g>
 
     {/* Goalie stick leaning on the wall */}
-    <line x1='313' y1='56' x2='302' y2='132' stroke='#c69c6d' strokeWidth='3.5' strokeLinecap='round' />
-    <line x1='302' y1='130' x2='299' y2='160' stroke='#212529' strokeWidth='7' strokeLinecap='round' />
+    <line
+      x1='313'
+      y1='56'
+      x2='302'
+      y2='132'
+      stroke='#c69c6d'
+      strokeWidth='3.5'
+      strokeLinecap='round'
+    />
+    <line
+      x1='302'
+      y1='130'
+      x2='299'
+      y2='160'
+      stroke='#212529'
+      strokeWidth='7'
+      strokeLinecap='round'
+    />
     <path d='M302 156 L303 168 L276 170 L276 164 Z' fill='#212529' />
 
     {/* The goalie, seen from behind: chest protector shoulders, mask and backplate */}
@@ -135,7 +183,15 @@ export const LoungeScene = (): JSX.Element => (
 
     {/* Catch glove raised for the goal */}
     <g className='lounge-glove'>
-      <line x1='100' y1='116' x2='86' y2='80' stroke={JERSEY} strokeWidth='11' strokeLinecap='round' />
+      <line
+        x1='100'
+        y1='116'
+        x2='86'
+        y2='80'
+        stroke={JERSEY}
+        strokeWidth='11'
+        strokeLinecap='round'
+      />
       <rect x='77' y='74' width='18' height='9' rx='3' fill={GEAR} stroke={GEAR_EDGE} />
       <path d='M73 76 C62 62 68 42 84 42 C98 42 104 56 97 74 Z' fill={GEAR} stroke={GEAR_EDGE} />
       <path d='M76 48 L92 60 M92 48 L76 60 M84 44 L84 62' stroke='#868e96' strokeWidth='1' />
@@ -154,7 +210,15 @@ export const LoungeScene = (): JSX.Element => (
     <rect x='226' y='166' width='8' height='5' rx='1' fill='#3b2a1a' />
 
     {/* Blocker arm draped along the couch back */}
-    <line x1='156' y1='118' x2='176' y2='116' stroke={JERSEY} strokeWidth='10' strokeLinecap='round' />
+    <line
+      x1='156'
+      y1='118'
+      x2='176'
+      y2='116'
+      stroke={JERSEY}
+      strokeWidth='10'
+      strokeLinecap='round'
+    />
     <rect x='172' y='106' width='24' height='15' rx='3' fill={GEAR} stroke={GEAR_EDGE} />
     <rect x='172' y='106' width='24' height='4' rx='2' fill={JERSEY} />
 

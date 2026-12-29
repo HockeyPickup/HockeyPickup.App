@@ -18,11 +18,7 @@ export const AboutPage = (): JSX.Element => {
         <p>
           <img src='/static/toyota_ice.jpg' width='250' alt='Toyota Sports Performance Center' />
         </p>
-        <Blockquote
-          color='green'
-          iconSize={30}
-          styles={{ root: { fontSize: '1.2rem' } }}
-        >
+        <Blockquote color='green' iconSize={30} styles={{ root: { fontSize: '1.2rem' } }}>
           "JB hockey pickup, a twice weekly skate widely considered one of the best pickup hockey
           groups in North America"
           <br />
@@ -44,13 +40,9 @@ export const AboutPage = (): JSX.Element => {
           &nbsp;in El Segundo, California, USA.
         </Text>
         <Text>The mission since founding was, and still is:</Text>
-        <Blockquote
-          color='blue'
-          iconSize={30}
-          styles={{ root: { fontSize: '1.2rem' } }}
-        >
-          To provide a safe skate for pickup hockey where players can improve their skills and
-          have fun together.
+        <Blockquote color='blue' iconSize={30} styles={{ root: { fontSize: '1.2rem' } }}>
+          To provide a safe skate for pickup hockey where players can improve their skills and have
+          fun together.
         </Blockquote>
         <Text>
           This portal is brought to you with ❤️ by&nbsp;

@@ -27,7 +27,9 @@ export const getDrawnClasses = (
   if (!entrants) return [];
   return CLASS_ORDER.map((lotteryClass): DrawnClass => {
     const drawn = entrants
-      .filter((e) => e.LotteryClass === lotteryClass && e.DrawOrder !== null && e.DrawOrder !== undefined)
+      .filter(
+        (e) => e.LotteryClass === lotteryClass && e.DrawOrder !== null && e.DrawOrder !== undefined,
+      )
       .sort((a, b) => (a.DrawOrder ?? 0) - (b.DrawOrder ?? 0));
     return {
       lotteryClass,

@@ -3,12 +3,7 @@ import { useCountdown } from '@/hooks/useCountdown';
 import { GoalieAvatar } from '@/components/GoalieAvatar';
 import { GoalieSession, goalieName } from '@/lib/goalies';
 import { Alert, Badge, Button, Card, Group, Stack, Text, ThemeIcon } from '@mantine/core';
-import {
-  IconAlertTriangle,
-  IconCalendar,
-  IconClock,
-  IconHourglassHigh,
-} from '@tabler/icons-react';
+import { IconAlertTriangle, IconCalendar, IconClock, IconHourglassHigh } from '@tabler/icons-react';
 import moment from 'moment';
 import { JSX } from 'react';
 import { Link } from 'react-router-dom';

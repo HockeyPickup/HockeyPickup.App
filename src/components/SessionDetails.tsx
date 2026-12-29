@@ -200,13 +200,7 @@ export const SessionDetails = ({ session, goalies }: SessionDetailsProps): JSX.E
       <Paper withBorder p='md' bg='rgba(255, 255, 255, 0.05)'>
         <Group justify='space-between' wrap='nowrap' align='flex-start' gap='sm'>
           <Group gap='sm' wrap='nowrap' align='center' style={{ minWidth: 0 }}>
-            <ThemeIcon
-              size={48}
-              radius='md'
-              variant='light'
-              color='blue'
-              style={{ flexShrink: 0 }}
-            >
+            <ThemeIcon size={48} radius='md' variant='light' color='blue' style={{ flexShrink: 0 }}>
               <IconCalendarEvent size={28} />
             </ThemeIcon>
             <Box style={{ minWidth: 0 }}>

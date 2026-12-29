@@ -215,9 +215,7 @@ export const PlayerDashboard = ({ user }: PlayerDashboardProps): JSX.Element => 
                 actionTo={goalie.unfilledNets.length > netsPreview.length ? '/sessions' : undefined}
               >
                 <Stack gap='sm'>
-                  <Text c='dimmed'>
-                    These skates are still short a goalie.
-                  </Text>
+                  <Text c='dimmed'>These skates are still short a goalie.</Text>
                   <NetsToFill items={netsPreview} />
                 </Stack>
               </DashboardSection>

@@ -35,7 +35,11 @@ interface GoalieNamesProps {
 }
 
 /** Avatar + name for each goalie, each linking to their profile. No team, no rating. */
-export const GoalieNames = ({ goalies, size = 'xs', avatarSize = 20 }: GoalieNamesProps): JSX.Element => (
+export const GoalieNames = ({
+  goalies,
+  size = 'xs',
+  avatarSize = 20,
+}: GoalieNamesProps): JSX.Element => (
   <Group gap='sm' wrap='wrap'>
     {goalies.map((goalie) => (
       <Link

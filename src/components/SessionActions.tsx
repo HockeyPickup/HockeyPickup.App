@@ -67,7 +67,9 @@ export const SessionActions = ({ session, onSessionUpdate }: SessionActionsProps
   const isGoalieHere =
     session.CurrentRosters?.some(
       (player) =>
-        player.UserId === user?.Id && player.IsPlaying && player.Position === PositionPreference.Goalie,
+        player.UserId === user?.Id &&
+        player.IsPlaying &&
+        player.Position === PositionPreference.Goalie,
     ) ?? false;
 
   const checkPermissions = useCallback(async (): Promise<void> => {

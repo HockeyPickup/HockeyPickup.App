@@ -13,7 +13,11 @@ import { Link } from 'react-router-dom';
 const WelcomeLanding = (): JSX.Element => (
   <Container size='xl' mb='lg' px={0}>
     <Stack align='center' gap='sm'>
-      <Image src='/static/JB_Puck_Logo.png' alt='Hockey Pickup Logo' className={styles.headerLogo} />
+      <Image
+        src='/static/JB_Puck_Logo.png'
+        alt='Hockey Pickup Logo'
+        className={styles.headerLogo}
+      />
       <Text size='xl' ta='center'>
         Welcome to John Bryan&apos;s Pickup Hockey
       </Text>

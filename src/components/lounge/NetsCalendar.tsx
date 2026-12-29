@@ -1,7 +1,13 @@
 import { GoalieAvatar } from '@/components/GoalieAvatar';
 import { SessionBasicResponse } from '@/HockeyPickup.Api';
 import { isCancelled } from '@/lib/dashboard';
-import { GOALIES_PER_SESSION, getSessionGoalies, goalieName, isUserInNet, openNets } from '@/lib/goalies';
+import {
+  GOALIES_PER_SESSION,
+  getSessionGoalies,
+  goalieName,
+  isUserInNet,
+  openNets,
+} from '@/lib/goalies';
 import { LoungeGoalie, dayKey, monthGridDays } from '@/lib/lounge';
 import { nowPacific, sessionMoment } from '@/lib/pacificTime';
 import {
@@ -20,7 +26,12 @@ import {
   Tooltip,
   UnstyledButton,
 } from '@mantine/core';
-import { IconCalendarPlus, IconChevronLeft, IconChevronRight, IconQuestionMark } from '@tabler/icons-react';
+import {
+  IconCalendarPlus,
+  IconChevronLeft,
+  IconChevronRight,
+  IconQuestionMark,
+} from '@tabler/icons-react';
 import { Moment } from 'moment-timezone';
 import { CSSProperties, JSX, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -81,7 +92,13 @@ const SessionTile = ({ session, now, spotlight, viewerId }: SessionTileProps): J
   };
 
   return (
-    <Box component={Link} to={`/session/${session.SessionId}`} aria-label={describe(session)} p={4} style={style}>
+    <Box
+      component={Link}
+      to={`/session/${session.SessionId}`}
+      aria-label={describe(session)}
+      p={4}
+      style={style}
+    >
       <Text size='10px' c='dimmed' fw={600} visibleFrom='sm' lh={1.2}>
         {cancelled ? 'Cancelled' : sessionMoment(session.SessionDate).format('h:mmA')}
       </Text>
@@ -131,7 +148,15 @@ interface DayCellProps {
   viewerId: string | undefined;
 }
 
-const DayCell = ({ day, inMonth, isToday, now, sessions, spotlight, viewerId }: DayCellProps): JSX.Element => (
+const DayCell = ({
+  day,
+  inMonth,
+  isToday,
+  now,
+  sessions,
+  spotlight,
+  viewerId,
+}: DayCellProps): JSX.Element => (
   <Box
     mih={{ base: 62, md: 104 }}
     p={4}
@@ -153,7 +178,11 @@ const DayCell = ({ day, inMonth, isToday, now, sessions, spotlight, viewerId }: 
         background: isToday ? 'var(--mantine-color-blue-6)' : undefined,
       }}
     >
-      <Text size='xs' fw={isToday ? 800 : 600} c={isToday ? 'dark.9' : inMonth ? 'gray.4' : 'dark.3'}>
+      <Text
+        size='xs'
+        fw={isToday ? 800 : 600}
+        c={isToday ? 'dark.9' : inMonth ? 'gray.4' : 'dark.3'}
+      >
         {day.date()}
       </Text>
     </Box>
@@ -240,11 +269,13 @@ export const NetsCalendar = ({ sessions, goalies, viewerId }: NetsCalendarProps)
     (session) => sessionMoment(session.SessionDate).isSame(month, 'month') && !isCancelled(session),
   );
   const totalNets = monthSessions.length * GOALIES_PER_SESSION;
-  const coveredNets = totalNets - monthSessions.reduce((sum, session) => sum + openNets(session), 0);
+  const coveredNets =
+    totalNets - monthSessions.reduce((sum, session) => sum + openNets(session), 0);
 
   const viewerIsGoalie = viewerId !== undefined && goalies.some(({ user }) => user.Id === viewerId);
 
-  const toggle = (value: string): void => setSpotlight((current) => (current === value ? null : value));
+  const toggle = (value: string): void =>
+    setSpotlight((current) => (current === value ? null : value));
 
   return (
     <Paper shadow='sm' p='md'>
@@ -306,7 +337,14 @@ export const NetsCalendar = ({ sessions, goalies, viewerId }: NetsCalendarProps)
       </Group>
 
       <Group gap={6} mb='md' wrap='wrap'>
-        <Text size='xs' fw={700} c='dimmed' tt='uppercase' mr={4} style={{ letterSpacing: '0.12em' }}>
+        <Text
+          size='xs'
+          fw={700}
+          c='dimmed'
+          tt='uppercase'
+          mr={4}
+          style={{ letterSpacing: '0.12em' }}
+        >
           Spotlight
         </Text>
         {goalies.map(({ user }) => (
@@ -317,12 +355,20 @@ export const NetsCalendar = ({ sessions, goalies, viewerId }: NetsCalendarProps)
             onClick={() => toggle(user.Id)}
           >
             <GoalieAvatar
-              goalie={{ FirstName: user.FirstName ?? '', LastName: user.LastName ?? '', PhotoUrl: user.PhotoUrl }}
+              goalie={{
+                FirstName: user.FirstName ?? '',
+                LastName: user.LastName ?? '',
+                PhotoUrl: user.PhotoUrl,
+              }}
               size={30}
             />
           </SpotlightChip>
         ))}
-        <SpotlightChip label='Open nets' active={spotlight === OPEN_NETS} onClick={() => toggle(OPEN_NETS)}>
+        <SpotlightChip
+          label='Open nets'
+          active={spotlight === OPEN_NETS}
+          onClick={() => toggle(OPEN_NETS)}
+        >
           <Avatar size={30} radius='xl' color='orange' variant='light'>
             <IconQuestionMark size={16} />
           </Avatar>

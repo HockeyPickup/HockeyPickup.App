@@ -104,7 +104,9 @@ export const AddRosterPlayerModal = ({
 
   const options = useMemo<ComboboxItemGroup<PlayerOption>[] | PlayerOption[]>(() => {
     const playing = new Set(
-      (session.CurrentRosters ?? []).filter((player) => player.IsPlaying).map((player) => player.UserId),
+      (session.CurrentRosters ?? [])
+        .filter((player) => player.IsPlaying)
+        .map((player) => player.UserId),
     );
     const candidates = (allUsers?.UsersEx ?? [])
       .filter((user) => (includeInactive || user.Active) && !playing.has(user.Id))
@@ -112,7 +114,9 @@ export const AddRosterPlayerModal = ({
 
     if (!isGoalie) return candidates.map(toOption);
 
-    const goalies = candidates.filter((user) => user.PositionPreference === PositionPreference.Goalie);
+    const goalies = candidates.filter(
+      (user) => user.PositionPreference === PositionPreference.Goalie,
+    );
     const everyoneElse = candidates.filter(
       (user) => user.PositionPreference !== PositionPreference.Goalie,
     );
@@ -162,12 +166,7 @@ export const AddRosterPlayerModal = ({
   };
 
   return (
-    <Modal
-      opened={opened}
-      onClose={onClose}
-      title='Add to Roster'
-      centered
-    >
+    <Modal opened={opened} onClose={onClose} title='Add to Roster' centered>
       <form onSubmit={form.onSubmit(handleSubmit)}>
         <Stack>
           <Input.Wrapper label='Position'>

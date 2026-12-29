@@ -16,7 +16,8 @@ export interface PendingPayments {
 }
 
 export const getPendingPayments = (user: UserDetailedResponse | null): PendingPayments => {
-  const unpaidBuys = user?.BuyerTransactions?.filter((bt) => !bt.PaymentSent && bt.SellerUserId) ?? [];
+  const unpaidBuys =
+    user?.BuyerTransactions?.filter((bt) => !bt.PaymentSent && bt.SellerUserId) ?? [];
   const unconfirmedSells =
     user?.SellerTransactions?.filter((bt) => !bt.PaymentReceived && bt.BuyerUserId) ?? [];
 

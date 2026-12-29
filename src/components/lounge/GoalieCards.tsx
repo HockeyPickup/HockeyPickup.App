@@ -2,20 +2,41 @@ import { GoalieAvatar } from '@/components/GoalieAvatar';
 import { UserDetailedResponse } from '@/HockeyPickup.Api';
 import { LoungeGoalie } from '@/lib/lounge';
 import { nowPacific, sessionMoment } from '@/lib/pacificTime';
-import { Badge, Box, Card, Divider, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import {
+  Badge,
+  Box,
+  Card,
+  Divider,
+  Group,
+  Paper,
+  SimpleGrid,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
 import { JSX } from 'react';
 import { Link } from 'react-router-dom';
 
 const NEXT_DATES_SHOWN = 3;
 
-const asPerson = (user: UserDetailedResponse): { FirstName: string; LastName: string; PhotoUrl?: string | null } => ({
+const asPerson = (
+  user: UserDetailedResponse,
+): { FirstName: string; LastName: string; PhotoUrl?: string | null } => ({
   FirstName: user.FirstName ?? '',
   LastName: user.LastName ?? '',
   PhotoUrl: user.PhotoUrl,
 });
 
 /** Avatar with a ring: teal for the viewer, the card colour otherwise. */
-const RingedFace = ({ user, size, isViewer }: { user: UserDetailedResponse; size: number; isViewer: boolean }): JSX.Element => (
+const RingedFace = ({
+  user,
+  size,
+  isViewer,
+}: {
+  user: UserDetailedResponse;
+  size: number;
+  isViewer: boolean;
+}): JSX.Element => (
   <Box
     style={{
       borderRadius: '50%',
@@ -33,7 +54,13 @@ const Stat = ({ value, label }: { value: number; label: string }): JSX.Element =
     <Text fw={800} size='xl' lh={1.1}>
       {value}
     </Text>
-    <Text size='10px' c='dimmed' fw={600} tt='uppercase' style={{ letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>
+    <Text
+      size='10px'
+      c='dimmed'
+      fw={600}
+      tt='uppercase'
+      style={{ letterSpacing: '0.08em', whiteSpace: 'nowrap' }}
+    >
       {label}
     </Text>
   </Stack>
@@ -43,7 +70,13 @@ const Stat = ({ value, label }: { value: number; label: string }): JSX.Element =
  * Trading-card style: the face leads, then what a goalie checks first — when am I next in net.
  * Only the next few dates are listed; "Booked" already carries the full count.
  */
-const TradingCard = ({ goalie, isViewer }: { goalie: LoungeGoalie; isViewer: boolean }): JSX.Element => {
+const TradingCard = ({
+  goalie,
+  isViewer,
+}: {
+  goalie: LoungeGoalie;
+  isViewer: boolean;
+}): JSX.Element => {
   const { user, upcoming, seasonStarts } = goalie;
 
   return (
@@ -84,7 +117,14 @@ const TradingCard = ({ goalie, isViewer }: { goalie: LoungeGoalie; isViewer: boo
         </Group>
         <Group gap={4} justify='center' wrap='wrap'>
           {upcoming.slice(0, NEXT_DATES_SHOWN).map((session) => (
-            <Badge key={session.SessionId} size='sm' radius='sm' variant='light' color='teal' tt='none'>
+            <Badge
+              key={session.SessionId}
+              size='sm'
+              radius='sm'
+              variant='light'
+              color='teal'
+              tt='none'
+            >
               {sessionMoment(session.SessionDate).format('ddd M/D')}
             </Badge>
           ))}
@@ -94,7 +134,13 @@ const TradingCard = ({ goalie, isViewer }: { goalie: LoungeGoalie; isViewer: boo
   );
 };
 
-const FreeAgentItem = ({ goalie, isViewer }: { goalie: LoungeGoalie; isViewer: boolean }): JSX.Element => (
+const FreeAgentItem = ({
+  goalie,
+  isViewer,
+}: {
+  goalie: LoungeGoalie;
+  isViewer: boolean;
+}): JSX.Element => (
   <Card
     component={Link}
     to={`/profile/${goalie.user.Id}`}
@@ -116,7 +162,8 @@ const FreeAgentItem = ({ goalie, isViewer }: { goalie: LoungeGoalie; isViewer: b
           )}
         </Text>
         <Text size='xs' c='dimmed'>
-          {goalie.seasonStarts} {goalie.seasonStarts === 1 ? 'start' : 'starts'} in {nowPacific().year()}
+          {goalie.seasonStarts} {goalie.seasonStarts === 1 ? 'start' : 'starts'} in{' '}
+          {nowPacific().year()}
         </Text>
       </Stack>
     </Group>
@@ -149,7 +196,11 @@ export const GoalieCards = ({ goalies, viewerId }: GoalieCardsProps): JSX.Elemen
       ) : (
         <SimpleGrid cols={{ base: 2, sm: 3, lg: 5 }} spacing='md'>
           {rotation.map((goalie) => (
-            <TradingCard key={goalie.user.Id} goalie={goalie} isViewer={goalie.user.Id === viewerId} />
+            <TradingCard
+              key={goalie.user.Id}
+              goalie={goalie}
+              isViewer={goalie.user.Id === viewerId}
+            />
           ))}
         </SimpleGrid>
       )}
@@ -160,14 +211,24 @@ export const GoalieCards = ({ goalies, viewerId }: GoalieCardsProps): JSX.Elemen
             color='dark.4'
             labelPosition='left'
             label={
-              <Text size='xs' fw={700} c='dimmed' tt='uppercase' style={{ letterSpacing: '0.12em' }}>
+              <Text
+                size='xs'
+                fw={700}
+                c='dimmed'
+                tt='uppercase'
+                style={{ letterSpacing: '0.12em' }}
+              >
                 Free agents
               </Text>
             }
           />
           <SimpleGrid cols={{ base: 1, xs: 2, md: 3, lg: 4 }} spacing='sm'>
             {freeAgents.map((goalie) => (
-              <FreeAgentItem key={goalie.user.Id} goalie={goalie} isViewer={goalie.user.Id === viewerId} />
+              <FreeAgentItem
+                key={goalie.user.Id}
+                goalie={goalie}
+                isViewer={goalie.user.Id === viewerId}
+              />
             ))}
           </SimpleGrid>
         </>

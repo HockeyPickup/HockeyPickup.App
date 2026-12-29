@@ -2,7 +2,17 @@ import { SessionDetailedResponse, SessionGoalie } from '@/HockeyPickup.Api';
 import { useAuth } from '@/lib/auth';
 import { getSessionGoalies, goalieName, openNets } from '@/lib/goalies';
 import { sessionService } from '@/lib/session';
-import { ActionIcon, Badge, Group, Paper, Stack, Text, ThemeIcon, Title, Tooltip } from '@mantine/core';
+import {
+  ActionIcon,
+  Badge,
+  Group,
+  Paper,
+  Stack,
+  Text,
+  ThemeIcon,
+  Title,
+  Tooltip,
+} from '@mantine/core';
 import { modals } from '@mantine/modals';
 import { notifications } from '@mantine/notifications';
 import { IconHandStop, IconTrash, IconUserQuestion } from '@tabler/icons-react';
@@ -61,9 +71,7 @@ export const SessionGoalies = ({ session, onSessionUpdate }: SessionGoaliesProps
     modals.openConfirmModal({
       title: 'Remove goalie',
       centered: true,
-      children: (
-        <Text size='sm'>Remove {goalieName(goalie)} from this session&apos;s roster?</Text>
-      ),
+      children: <Text size='sm'>Remove {goalieName(goalie)} from this session&apos;s roster?</Text>,
       labels: { confirm: 'Remove', cancel: 'Cancel' },
       confirmProps: { color: 'red' },
       onConfirm: () => {

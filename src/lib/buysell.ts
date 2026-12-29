@@ -100,10 +100,7 @@ export const buySellService = {
 
   async lotteryWithdraw(sessionId: number): Promise<ApiDataResponseOfBoolean> {
     const request: LotteryWithdrawRequest = { SessionId: sessionId };
-    const response = await api.post<ApiDataResponseOfBoolean>(
-      '/BuySell/lottery/withdraw',
-      request,
-    );
+    const response = await api.post<ApiDataResponseOfBoolean>('/BuySell/lottery/withdraw', request);
     console.info(response);
     return response.data;
   },

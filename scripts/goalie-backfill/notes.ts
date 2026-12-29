@@ -7,7 +7,8 @@ const LEADING_STRAY = /^[\s,;:.\-–—]+/;
 const TRAILING_STRAY = /[\s,;:\-–—]+$/;
 
 /** Same rule as the front end's isCancelled() and CalendarService: any "cancelled" anywhere in the note. */
-export const isCancelledNote = (note: string | null): boolean => note?.toLowerCase().includes('cancelled') ?? false;
+export const isCancelledNote = (note: string | null): boolean =>
+  note?.toLowerCase().includes('cancelled') ?? false;
 
 const tidy = (text: string): string =>
   text

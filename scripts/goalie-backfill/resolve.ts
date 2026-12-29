@@ -4,7 +4,16 @@ import type { DbUser, LegacyGoalie, NameResolution, Overrides } from './model';
 const GOALIE_PREFERENCE = 3;
 
 /** Placeholders written where a goalie name would go. "cancelled" guards notes like "Goalies: A, B CANCELLED". */
-const PLACEHOLDERS = new Set(['tbd', 'need', 'needed', 'none', 'open', 'sub', 'cancelled', 'canceled']);
+const PLACEHOLDERS = new Set([
+  'tbd',
+  'need',
+  'needed',
+  'none',
+  'open',
+  'sub',
+  'cancelled',
+  'canceled',
+]);
 
 /** Nickname → formal first names. Matching is symmetric: "Bill" finds "William" and "William" finds "Bill". */
 const NICKNAMES: Record<string, string[]> = {
@@ -92,7 +101,8 @@ const nicknameMatches = (key: string, user: DbUser): boolean => {
   const noteForms = expandFirst(note.first);
   const userForms = expandFirst(target.first);
   const firstMatches = [...noteForms].some(
-    (form) => userForms.has(form) || [...userForms].some((u) => u.startsWith(form) || form.startsWith(u)),
+    (form) =>
+      userForms.has(form) || [...userForms].some((u) => u.startsWith(form) || form.startsWith(u)),
   );
   const lastMatches = target.last.startsWith(note.last) || note.last.startsWith(target.last);
   return firstMatches && lastMatches;
@@ -101,16 +111,22 @@ const nicknameMatches = (key: string, user: DbUser): boolean => {
 /** Goalie-preference users first, then active, then by last and first name. */
 export const sortCandidates = (users: DbUser[]): DbUser[] =>
   [...users].sort((a, b) => {
-    const goalie = Number(b.PositionPreference === GOALIE_PREFERENCE) - Number(a.PositionPreference === GOALIE_PREFERENCE);
+    const goalie =
+      Number(b.PositionPreference === GOALIE_PREFERENCE) -
+      Number(a.PositionPreference === GOALIE_PREFERENCE);
     if (goalie !== 0) return goalie;
     const active = Number(b.Active) - Number(a.Active);
     if (active !== 0) return active;
-    return `${a.LastName ?? ''} ${a.FirstName ?? ''}`.localeCompare(`${b.LastName ?? ''} ${b.FirstName ?? ''}`);
+    return `${a.LastName ?? ''} ${a.FirstName ?? ''}`.localeCompare(
+      `${b.LastName ?? ''} ${b.FirstName ?? ''}`,
+    );
   });
 
 export const normalizeOverrides = (overrides: Overrides): Overrides => ({
   link: Object.fromEntries(Object.entries(overrides.link).map(([name, id]) => [nameKey(name), id])),
-  create: Object.fromEntries(Object.entries(overrides.create).map(([name, value]) => [nameKey(name), value])),
+  create: Object.fromEntries(
+    Object.entries(overrides.create).map(([name, value]) => [nameKey(name), value]),
+  ),
   ignore: overrides.ignore.map(nameKey),
   conflicts: overrides.conflicts,
 });
@@ -120,7 +136,12 @@ export const normalizeOverrides = (overrides: Overrides): Overrides => ({
  * Tiers run in order: OVERRIDE, INVALID, EXACT, PREFIX, NICKNAME, AMBIGUOUS, NONE.
  * `overrides` must already be normalized.
  */
-export const resolveName = (key: string, raw: string, users: DbUser[], overrides: Overrides): NameResolution => {
+export const resolveName = (
+  key: string,
+  raw: string,
+  users: DbUser[],
+  overrides: Overrides,
+): NameResolution => {
   const linkId = overrides.link[key];
   if (linkId !== undefined) {
     const user = users.find((candidate) => candidate.Id === linkId);
@@ -130,7 +151,12 @@ export const resolveName = (key: string, raw: string, users: DbUser[], overrides
 
   const create = overrides.create[key];
   if (create !== undefined) {
-    return { tier: 'OVERRIDE', action: 'CREATE', legacy: legacyGoalie(create.FirstName, create.LastName), candidates: [] };
+    return {
+      tier: 'OVERRIDE',
+      action: 'CREATE',
+      legacy: legacyGoalie(create.FirstName, create.LastName),
+      candidates: [],
+    };
   }
 
   if (overrides.ignore.includes(key)) return { tier: 'OVERRIDE', action: 'IGNORE', candidates: [] };
@@ -142,16 +168,21 @@ export const resolveName = (key: string, raw: string, users: DbUser[], overrides
     const target = userKey(user);
     return target.first === note.first && target.last === note.last;
   });
-  if (exact.length === 1) return { tier: 'EXACT', action: 'LINK', user: exact[0], candidates: exact };
-  if (exact.length > 1) return { tier: 'AMBIGUOUS', action: 'REVIEW', candidates: sortCandidates(exact) };
+  if (exact.length === 1)
+    return { tier: 'EXACT', action: 'LINK', user: exact[0], candidates: exact };
+  if (exact.length > 1)
+    return { tier: 'AMBIGUOUS', action: 'REVIEW', candidates: sortCandidates(exact) };
 
   const prefix = users.filter((user) => goalieNameMatchesUser(key, user));
-  if (prefix.length === 1) return { tier: 'PREFIX', action: 'LINK', user: prefix[0], candidates: prefix };
-  if (prefix.length > 1) return { tier: 'AMBIGUOUS', action: 'REVIEW', candidates: sortCandidates(prefix) };
+  if (prefix.length === 1)
+    return { tier: 'PREFIX', action: 'LINK', user: prefix[0], candidates: prefix };
+  if (prefix.length > 1)
+    return { tier: 'AMBIGUOUS', action: 'REVIEW', candidates: sortCandidates(prefix) };
 
   const nickname = users.filter((user) => nicknameMatches(key, user));
   if (nickname.length === 1) return { tier: 'NICKNAME', action: 'REVIEW', candidates: nickname };
-  if (nickname.length > 1) return { tier: 'AMBIGUOUS', action: 'REVIEW', candidates: sortCandidates(nickname) };
+  if (nickname.length > 1)
+    return { tier: 'AMBIGUOUS', action: 'REVIEW', candidates: sortCandidates(nickname) };
 
   return { tier: 'NONE', action: 'CREATE', legacy: legacyFromRaw(raw), candidates: [] };
 };

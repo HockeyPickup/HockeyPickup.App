@@ -95,12 +95,19 @@ export const analyze = (data: BackfillData, rawOverrides: Overrides): Analysis =
 
       const identity = assignment.userId ?? assignment.legacyEmail ?? '';
       if (seen.has(identity)) {
-        conflicts.push({ kind: 'DUPLICATE_GOALIE', key: null, detail: `${assignment.displayName} listed twice`, resolved: true });
+        conflicts.push({
+          kind: 'DUPLICATE_GOALIE',
+          key: null,
+          detail: `${assignment.displayName} listed twice`,
+          resolved: true,
+        });
         continue;
       }
       seen.add(identity);
 
-      const existing = assignment.userId ? roster.find((row) => row.UserId === assignment.userId) : undefined;
+      const existing = assignment.userId
+        ? roster.find((row) => row.UserId === assignment.userId)
+        : undefined;
       if (existing && existing.Position !== GOALIE_POSITION) {
         const key = `${session.SessionId}:${existing.UserId}`;
         const resolutionChoice = overrides.conflicts[key] === 'convert' ? 'convert' : 'skip';
@@ -160,8 +167,12 @@ export const analyze = (data: BackfillData, rawOverrides: Overrides): Analysis =
 export const unexplainedGoalieRows = (data: BackfillData, analysis: Analysis): DbRosterRow[] => {
   const named = new Set(
     analysis.sessions.flatMap((row) =>
-      [...row.assignments, ...row.conversions].map((assignment) => `${assignment.sessionId}:${assignment.userId}`),
+      [...row.assignments, ...row.conversions].map(
+        (assignment) => `${assignment.sessionId}:${assignment.userId}`,
+      ),
     ),
   );
-  return data.rosters.filter((row) => row.Position === GOALIE_POSITION && !named.has(`${row.SessionId}:${row.UserId}`));
+  return data.rosters.filter(
+    (row) => row.Position === GOALIE_POSITION && !named.has(`${row.SessionId}:${row.UserId}`),
+  );
 };

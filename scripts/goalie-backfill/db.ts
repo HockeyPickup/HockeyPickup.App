@@ -16,7 +16,9 @@ const select = async <T>(pool: sql.ConnectionPool, query: string): Promise<T[]> 
 export const loadBackfillData = async (): Promise<BackfillData> => {
   const connectionString = process.env.HOCKEYPICKUP_DB;
   if (!connectionString) {
-    throw new Error('Set HOCKEYPICKUP_DB to a SQL Server connection string (read access is all the tool needs).');
+    throw new Error(
+      'Set HOCKEYPICKUP_DB to a SQL Server connection string (read access is all the tool needs).',
+    );
   }
 
   const pool = await new sql.ConnectionPool(connectionString).connect();

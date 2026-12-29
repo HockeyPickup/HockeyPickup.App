@@ -26,15 +26,21 @@ export const loadOverrides = (path: string): Overrides => {
   const overrides: Overrides = { link: {}, create: {}, ignore: [], conflicts: {} };
 
   for (const [name, id] of Object.entries(link)) {
-    if (typeof id !== 'string' || id.length === 0) fail(`link["${name}"] must be an AspNetUsers.Id`);
+    if (typeof id !== 'string' || id.length === 0)
+      fail(`link["${name}"] must be an AspNetUsers.Id`);
     overrides.link[name] = String(id);
   }
 
   for (const [name, value] of Object.entries(create)) {
-    if (!isRecord(value) || typeof value.FirstName !== 'string' || typeof value.LastName !== 'string') {
+    if (
+      !isRecord(value) ||
+      typeof value.FirstName !== 'string' ||
+      typeof value.LastName !== 'string'
+    ) {
       return fail(`create["${name}"] must be { "FirstName": "...", "LastName": "..." }`);
     }
-    if (!value.FirstName.trim() || !value.LastName.trim()) fail(`create["${name}"] needs a first and last name`);
+    if (!value.FirstName.trim() || !value.LastName.trim())
+      fail(`create["${name}"] needs a first and last name`);
     overrides.create[name] = { FirstName: value.FirstName, LastName: value.LastName };
   }
 

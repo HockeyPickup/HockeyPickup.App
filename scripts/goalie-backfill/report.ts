@@ -41,7 +41,9 @@ export const namesCsv = (analysis: Analysis): string =>
       'SampleSessionIds',
     ],
     [...analysis.names]
-      .sort((a, b) => a.resolution.tier.localeCompare(b.resolution.tier) || a.key.localeCompare(b.key))
+      .sort(
+        (a, b) => a.resolution.tier.localeCompare(b.resolution.tier) || a.key.localeCompare(b.key),
+      )
       .map((row) => {
         const { resolution } = row;
         const matchedName = resolution.user
@@ -75,7 +77,16 @@ const resolvedIds = (row: SessionRow): string =>
 
 export const sessionsCsv = (analysis: Analysis): string =>
   toCsv(
-    ['SessionId', 'SessionDate', 'OriginalNote', 'ParsedNames', 'ResolvedUserIds', 'GoalieCount', 'Conflicts', 'ProposedNote'],
+    [
+      'SessionId',
+      'SessionDate',
+      'OriginalNote',
+      'ParsedNames',
+      'ResolvedUserIds',
+      'GoalieCount',
+      'Conflicts',
+      'ProposedNote',
+    ],
     analysis.sessions.map((row) => [
       row.session.SessionId,
       formatDate(row.session.SessionDate),
@@ -91,19 +102,29 @@ export const sessionsCsv = (analysis: Analysis): string =>
 const countBy = <T>(items: T[], keyOf: (_item: T) => string): string[] => {
   const counts = new Map<string, number>();
   for (const item of items) counts.set(keyOf(item), (counts.get(keyOf(item)) ?? 0) + 1);
-  return [...counts.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([key, count]) => `  ${key.padEnd(28)} ${count}`);
+  return [...counts.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, count]) => `  ${key.padEnd(28)} ${count}`);
 };
 
 export const reviewNames = (analysis: Analysis): NameRow[] =>
   analysis.names.filter((row) => row.resolution.action === 'REVIEW');
 
-export const unresolvedConflicts = (analysis: Analysis): { row: SessionRow; conflict: Conflict }[] =>
-  analysis.sessions.flatMap((row) => row.conflicts.filter((conflict) => !conflict.resolved).map((conflict) => ({ row, conflict })));
+export const unresolvedConflicts = (
+  analysis: Analysis,
+): { row: SessionRow; conflict: Conflict }[] =>
+  analysis.sessions.flatMap((row) =>
+    row.conflicts.filter((conflict) => !conflict.resolved).map((conflict) => ({ row, conflict })),
+  );
 
 export const summaryText = (data: BackfillData, analysis: Analysis): string => {
   const conflicts = analysis.sessions.flatMap((row) => row.conflicts);
   const legacy = new Set(
-    analysis.names.flatMap((row) => (row.resolution.action === 'CREATE' && row.resolution.legacy ? [row.resolution.legacy.Email] : [])),
+    analysis.names.flatMap((row) =>
+      row.resolution.action === 'CREATE' && row.resolution.legacy
+        ? [row.resolution.legacy.Email]
+        : [],
+    ),
   );
   const leak = unexplainedGoalieRows(data, analysis);
   const review = reviewNames(analysis);
@@ -128,15 +149,23 @@ export const summaryText = (data: BackfillData, analysis: Analysis): string => {
     ...countBy(analysis.names, (row) => row.resolution.action),
     '',
     'Conflicts:',
-    ...countBy(conflicts, (conflict) => `${conflict.kind}${conflict.resolved ? '' : ' (unresolved)'}`),
+    ...countBy(
+      conflicts,
+      (conflict) => `${conflict.kind}${conflict.resolved ? '' : ' (unresolved)'}`,
+    ),
     '',
     `Position = Goalie roster rows not named as goalie in their note: ${leak.length}`,
     '  (the §2 BuySell/trigger leak — these will display as goalies once the front end reads the roster)',
     '',
     `REVIEW names remaining:                ${review.length}`,
-    ...review.map((row) => `  ${[...row.variants].join(' | ')} — ${row.resolution.tier}, ${row.resolution.candidates.length} candidate(s)`),
+    ...review.map(
+      (row) =>
+        `  ${[...row.variants].join(' | ')} — ${row.resolution.tier}, ${row.resolution.candidates.length} candidate(s)`,
+    ),
     `Unresolved conflicts remaining:        ${unresolved.length}`,
-    ...unresolved.map(({ row, conflict }) => `  session ${row.session.SessionId}: ${describeConflict(conflict)}`),
+    ...unresolved.map(
+      ({ row, conflict }) => `  session ${row.session.SessionId}: ${describeConflict(conflict)}`,
+    ),
     '',
   ].join('\n');
 };

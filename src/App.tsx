@@ -49,7 +49,11 @@ const App = (): JSX.Element => {
   return (
     <ApolloProvider client={apolloClient}>
       <QueryClientProvider client={queryClient}>
-        <MantineProvider theme={theme} defaultColorScheme='dark' cssVariablesResolver={v8CssVariablesResolver}>
+        <MantineProvider
+          theme={theme}
+          defaultColorScheme='dark'
+          cssVariablesResolver={v8CssVariablesResolver}
+        >
           <ModalsProvider />
           <Notifications position='top-right' zIndex={1000} />
           <VersionChecker />
